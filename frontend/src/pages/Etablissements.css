@@ -1,0 +1,12 @@
+.etablissements-page { padding: 3rem 0 5rem; }
+.etab-header { margin-bottom: 2.5rem; }
+.etab-filters { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.etab-cats { display: flex; gap: 8px; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.etab-cat-btn { padding: 8px 18px; border-radius: 30px; font-size: 13px; cursor: pointer; font-family: var(--font-body); border: 1.5px solid var(--border); background: #fff; color: var(--muted); transition: all .2s; }
+.etab-cat-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.etab-cat-btn:hover:not(.active) { border-color: var(--green); color: var(--green); }
+.etab-empty { text-align: center; padding: 5rem 2rem; }
+.etab-empty h3 { font-size: 20px; font-weight: 600; margin-bottom: .75rem; }
+.etab-empty p { color: var(--muted); margin-bottom: 1.5rem; }
+.etab-pagination { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 3rem; }
+.etab-page-info { font-size: 14px; color: var(--muted); }
