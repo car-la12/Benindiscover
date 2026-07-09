@@ -64,4 +64,12 @@ export const favorisAPI = {
   retirer:  (id) => api.delete(`/favoris/${id}`),
 };
 
+// ── Admin ─────────────────────────────────────────────────────
+export const adminAPI = {
+  stats:                    ()             => api.get('/admin/stats'),
+  utilisateurs:             (params)       => api.get('/admin/utilisateurs', { params }),
+  validerEtablissement:     (id, statut)   => api.patch(`/admin/etablissements/${id}/statut`, { statut }),
+  changerRoleUtilisateur:   (id, role)     => api.patch(`/admin/utilisateurs/${id}/role`, { role }),
+};
+
 export default api;

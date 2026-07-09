@@ -24,7 +24,7 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 DO $$ BEGIN
-  CREATE TYPE methode_paiement AS ENUM ('mtn_momo', 'moov_money', 'Celtis'', carte', 'sur_place');
+  CREATE TYPE methode_paiement AS ENUM ('mtn_momo', 'moov_money', 'carte', 'sur_place');
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- ── Table : users ───────────────────────────────────────────────

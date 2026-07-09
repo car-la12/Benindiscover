@@ -15,6 +15,8 @@
 .nav-links a { font-size: 14px; color: var(--muted); font-weight: 400; transition: color .2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--green); }
 .nav-actions { display: flex; align-items: center; gap: .75rem; }
+.nav-admin-btn { background: var(--dark); color: #fff !important; border: none; }
+.nav-admin-btn:hover { background: #1a3028; }
 .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
 .nav-burger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all .2s; }
 @media (max-width: 860px) {

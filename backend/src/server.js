@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -9,6 +10,8 @@ const etablissementsRoutes = require('./routes/etablissementsRoutes');
 const reservationsRoutes = require('./routes/reservationsRoutes');
 const avisRoutes = require('./routes/avisRoutes');
 const favorisRoutes = require('./routes/favorisRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const mediaRoutes = require('./routes/mediaRoutes');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -42,6 +45,11 @@ app.use('/api/etablissements', etablissementsRoutes);
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/avis', avisRoutes);
 app.use('/api/favoris', favorisRoutes);
+app.use('/api/admin',  adminRoutes);
+app.use('/api/media',  mediaRoutes);
+
+// Servir les fichiers uploadés statiquement
+app.use('/uploads', express.static(require('path').join(__dirname, '../uploads')));
 
 // ── Récapitulatif des routes disponibles (dev uniquement) ─────
 if (process.env.NODE_ENV === 'development') {

@@ -15,23 +15,26 @@ export default function Navbar() {
       </Link>
 
       <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        <li><NavLink to="/etablissements?categorie=hotel"  onClick={() => setMenuOpen(false)}>Hôtels</NavLink></li>
+        <li><NavLink to="/etablissements?categorie=hotel"      onClick={() => setMenuOpen(false)}>Hôtels</NavLink></li>
         <li><NavLink to="/etablissements?categorie=restaurant" onClick={() => setMenuOpen(false)}>Restaurants</NavLink></li>
-        <li><NavLink to="/etablissements?categorie=loisir" onClick={() => setMenuOpen(false)}>Loisirs</NavLink></li>
-        <li><NavLink to="/etablissements" onClick={() => setMenuOpen(false)}>Explorer</NavLink></li>
+        <li><NavLink to="/etablissements?categorie=loisir"     onClick={() => setMenuOpen(false)}>Loisirs</NavLink></li>
+        <li><NavLink to="/etablissements"                      onClick={() => setMenuOpen(false)}>Explorer</NavLink></li>
       </ul>
 
       <div className="nav-actions">
         {user ? (
           <>
+            {user.role === 'admin' && (
+              <Link to="/admin" className="btn btn-sm nav-admin-btn">⚙️ Admin</Link>
+            )}
             <Link to="/dashboard" className="btn btn-outline btn-sm">
-              {user.role === 'gerant' ? 'Mon tableau de bord' : 'Mon compte'}
+              {user.role === 'gerant' ? 'Tableau de bord' : 'Mon compte'}
             </Link>
             <button onClick={deconnexion} className="btn btn-ghost btn-sm">Déconnexion</button>
           </>
         ) : (
           <>
-            <Link to="/connexion" className="btn btn-outline btn-sm">Connexion</Link>
+            <Link to="/connexion"  className="btn btn-outline btn-sm">Connexion</Link>
             <Link to="/inscription" className="btn btn-primary btn-sm">Inscription</Link>
           </>
         )}
