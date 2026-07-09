@@ -64,6 +64,27 @@ export const favorisAPI = {
   retirer:  (id) => api.delete(`/favoris/${id}`),
 };
 
+// ── Media (photos, vidéos, localisation) ─────────────────────
+export const mediaAPI = {
+  // Photos
+  uploadPhotos:      (etablissementId, formData) =>
+    api.post(`/media/${etablissementId}/photos`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  listePhotos:       (etablissementId)           => api.get(`/media/${etablissementId}/photos`),
+  definirCouverture: (photoId)                   => api.patch(`/media/photos/${photoId}/couverture`),
+  reordonnerPhotos:  (ordre)                     => api.patch('/media/photos/reordonner', { ordre }),
+  supprimerPhoto:    (photoId)                   => api.delete(`/media/photos/${photoId}`),
+  // Vidéos
+  ajouterVideo:      (etablissementId, data)     => api.post(`/media/${etablissementId}/videos`, data),
+  listeVideos:       (etablissementId)           => api.get(`/media/${etablissementId}/videos`),
+  supprimerVideo:    (videoId)                   => api.delete(`/media/videos/${videoId}`),
+  // Localisation
+  mettreAJourLocalisation: (etablissementId, data) => api.put(`/media/${etablissementId}/localisation`, data),
+  // Carte
+  marqueursCarte:    (params)                    => api.get('/media/carte', { params }),
+  // Validation complétude
+  validerCompletude: (etablissementId)           => api.get(`/media/${etablissementId}/validation`),
+};
+
 // ── Admin ─────────────────────────────────────────────────────
 export const adminAPI = {
   stats:                    ()             => api.get('/admin/stats'),

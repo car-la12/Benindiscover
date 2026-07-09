@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { etablissementsAPI, reservationsAPI, favorisAPI } from '../../api/index.js'
+import GestionMedias from '../../components/media/GestionMedias.jsx'
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -67,7 +68,10 @@ export default function Dashboard() {
     { id: 'reservations', label: `📅 Réservations (${reservations.length})` },
     { id: 'favoris', label: `♥ Favoris (${favoris.length})` },
     ...(user?.role === 'gerant' || user?.role === 'admin'
-      ? [{ id: 'etablissements', label: `🏪 Mes établissements (${etablissements.length})` }] : []),
+      ? [
+          { id: 'etablissements', label: `🏪 Mes établissements (${etablissements.length})` },
+          { id: 'medias', label: '🖼 Photos & Médias' },
+        ] : []),
   ]
 
   return (
@@ -225,6 +229,35 @@ export default function Dashboard() {
                 </div>
               ))
             }
+          </div>
+        )}
+
+        {/* Médias (gérant) */}
+        {tab === 'medias' && (user?.role === 'gerant' || user?.role === 'admin') && (
+          <div className="db-section animate-in">
+            <h2 className="db-title">Photos, Vidéos & Localisation</h2>
+            {etablissements.length === 0 ? (
+              <p style={{ color: 'var(--muted)' }}>
+                Vous devez d'abord créer un établissement avant d'ajouter des médias.
+              </p>
+            ) : (
+              <>
+                {etablissements.length > 1 && (
+                  <div className="form-group" style={{ marginBottom: '1.5rem', maxWidth: '360px' }}>
+                    <label className="form-label">Choisir l'établissement</label>
+                    <select className="form-select" id="etab-select">
+                      {etablissements.map(e => (
+                        <option key={e.id} value={e.id}>{e.nom} — {e.ville}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <GestionMedias
+                  etablissement={etablissements[0]}
+                  onUpdate={() => etablissementsAPI.mesEtablissements().then(r => setEtablissements(r.data.donnees))}
+                />
+              </>
+            )}
           </div>
         )}
       </div>
