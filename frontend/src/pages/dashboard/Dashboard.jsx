@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { etablissementsAPI, reservationsAPI, favorisAPI } from '../../api/index.js'
 import GestionMedias from '../../components/media/GestionMedias.jsx'
+import AbonnementWizard from '../../components/abonnement/AbonnementWizard.jsx'
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -41,10 +42,9 @@ export default function Dashboard() {
     setTimeout(() => setToast(null), 3500)
   }
 
-  async function handleCreerEtablissement(e) {
-    e.preventDefault()
+  async function handleCreerEtablissement(formData) {
     try {
-      await etablissementsAPI.creer(form)
+      await etablissementsAPI.creer(formData)
       showToast('Établissement créé et soumis pour validation !')
       setShowForm(false)
       const r = await etablissementsAPI.mesEtablissements()
@@ -174,44 +174,10 @@ export default function Dashboard() {
             </div>
 
             {showForm && (
-              <form className="db-form" onSubmit={handleCreerEtablissement}>
-                <h3>Nouvel établissement</h3>
-                <div className="db-form-grid">
-                  <div className="form-group">
-                    <label className="form-label">Nom *</label>
-                    <input className="form-input" required value={form.nom} onChange={e => setForm(f=>({...f,nom:e.target.value}))} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Catégorie *</label>
-                    <select className="form-select" value={form.categorie} onChange={e => setForm(f=>({...f,categorie:e.target.value}))}>
-                      <option value="hotel">Hôtel</option>
-                      <option value="restaurant">Restaurant</option>
-                      <option value="loisir">Loisirs</option>
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Ville *</label>
-                    <input className="form-input" required value={form.ville} onChange={e => setForm(f=>({...f,ville:e.target.value}))} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Téléphone</label>
-                    <input className="form-input" value={form.telephone} onChange={e => setForm(f=>({...f,telephone:e.target.value}))} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Prix min (XOF)</label>
-                    <input type="number" className="form-input" value={form.prix_min} onChange={e => setForm(f=>({...f,prix_min:e.target.value}))} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Prix max (XOF)</label>
-                    <input type="number" className="form-input" value={form.prix_max} onChange={e => setForm(f=>({...f,prix_max:e.target.value}))} />
-                  </div>
-                </div>
-                <div className="form-group">
-                  <label className="form-label">Description</label>
-                  <textarea className="form-textarea" rows="3" value={form.description} onChange={e => setForm(f=>({...f,description:e.target.value}))} />
-                </div>
-                <button type="submit" className="btn btn-primary">Soumettre pour validation</button>
-              </form>
+              <AbonnementWizard
+                onSuccess={handleCreerEtablissement}
+                onCancel={() => setShowForm(false)}
+              />
             )}
 
             {etablissements.length === 0

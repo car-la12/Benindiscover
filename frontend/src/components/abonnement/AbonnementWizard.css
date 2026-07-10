@@ -1,0 +1,211 @@
+/* ── Container ───────────────────────────────────────────────── */
+.wizard-container {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  max-width: 900px;
+  margin-bottom: 2rem;
+}
+
+/* ── Barre de progression ────────────────────────────────────── */
+.wizard-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.wizard-progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+.wizard-progress-dot {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #f0ede8;
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  border: 2px solid var(--border);
+  transition: all .3s; z-index: 1;
+}
+.wizard-progress-step.active .wizard-progress-dot {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+.wizard-progress-step.done .wizard-progress-dot {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+.wizard-progress-label {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  margin-top: 6px; white-space: nowrap;
+}
+.wizard-progress-step.active .wizard-progress-label { color: var(--green); font-weight: 600; }
+.wizard-progress-step.done  .wizard-progress-label { color: var(--green); }
+.wizard-progress-line {
+  position: absolute;
+  top: 17px; left: 55%; width: 90%;
+  height: 2px; background: var(--border); z-index: 0;
+  transition: background .3s;
+}
+.wizard-progress-line.done { background: var(--green); }
+
+/* ── Étapes ──────────────────────────────────────────────────── */
+.wizard-step-header {
+  display: flex; align-items: flex-start; gap: 14px; margin-bottom: 2rem;
+}
+.wizard-step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 17px; font-weight: 700;
+  flex-shrink: 0;
+}
+.wizard-step-title { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.wizard-step-sub   { font-size: 13px; color: var(--muted); }
+
+/* ── Actions ─────────────────────────────────────────────────── */
+.wizard-actions {
+  display: flex; gap: 12px; margin-top: 2rem;
+  padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.wizard-cancel {
+  display: block; text-align: center; margin-top: 1rem;
+  font-size: 13px; color: var(--muted); background: none;
+  border: none; cursor: pointer; text-decoration: underline;
+}
+.wizard-cancel:hover { color: #c05050; }
+
+/* ── Grille formules ─────────────────────────────────────────── */
+.formules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.formule-card {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  padding: 1.5rem 1.25rem;
+  cursor: pointer;
+  position: relative;
+  transition: all .2s;
+  background: #fff;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.formule-card:hover { border-color: var(--green); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.formule-card.selected { border-color: var(--green); background: var(--green-xlight); }
+.formule-card.selected.formule-gold   { border-color: var(--gold); background: var(--gold-light); }
+.formule-card.selected.formule-purple { border-color: #7e5fbf; background: #f3effe; }
+
+/* Badge populaire */
+.formule-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: #fff; font-size: 10px; font-weight: 600;
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+
+.formule-emoji    { font-size: 28px; margin-bottom: 4px; }
+.formule-nom      { font-size: 15px; font-weight: 700; color: var(--dark); }
+.formule-tagline  { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+/* Prix */
+.formule-prix { margin: 8px 0 12px; }
+.formule-prix-gratuit { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--green); }
+.formule-prix-montant { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--dark); }
+.formule-prix-unite   { font-size: 12px; color: var(--muted); }
+
+/* Features */
+.formule-features { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; margin-bottom: 16px; }
+.formule-features li { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.4; }
+.formule-features li.ok  { color: var(--text); }
+.formule-features li.off { color: #ccc; }
+.feature-icon { flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+.formule-features li.ok  .feature-icon { color: var(--green); }
+.formule-features li.off .feature-icon { color: #ddd; }
+
+/* Bouton de sélection */
+.formule-select-btn {
+  margin-top: auto;
+  padding: 8px; border-radius: var(--radius-sm);
+  text-align: center; font-size: 12px; font-weight: 500;
+  border: 1.5px solid var(--green); color: var(--green);
+  transition: all .2s;
+}
+.formule-select-btn.active { background: var(--green); color: #fff; }
+
+/* Couleurs par formule */
+.formule-gold   .formule-select-btn { border-color: var(--gold); color: var(--gold); }
+.formule-gold   .formule-select-btn.active { background: var(--gold); color: #fff; }
+.formule-purple .formule-select-btn { border-color: #7e5fbf; color: #7e5fbf; }
+.formule-purple .formule-select-btn.active { background: #7e5fbf; color: #fff; }
+
+/* Note */
+.wizard-note {
+  background: #f0faf5; border: 1px solid #b8dece; border-radius: var(--radius);
+  padding: 12px 16px; font-size: 13px; color: var(--text); margin-bottom: 1rem;
+}
+
+/* ── Récapitulatif ───────────────────────────────────────────── */
+.recap-card {
+  background: var(--sand); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.25rem;
+}
+.recap-section-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 1rem; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 10px; }
+.recap-item { display: flex; flex-direction: column; gap: 2px; }
+.recap-label { font-size: 11px; color: var(--muted); }
+.recap-value { font-size: 14px; font-weight: 500; color: var(--dark); }
+.recap-desc  { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+/* Formule dans récap */
+.recap-formule {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--green-light); border: 1.5px solid #b8dece;
+  border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+}
+.recap-formule-gold   { background: var(--gold-light); border-color: #f0d89a; }
+.recap-formule-purple { background: #f3effe; border-color: #c4aaf5; }
+.recap-formule-grey   { background: var(--sand); border-color: var(--border); }
+.recap-formule-left { display: flex; align-items: center; gap: 14px; }
+.recap-formule-emoji  { font-size: 28px; }
+.recap-formule-nom    { font-size: 16px; font-weight: 700; color: var(--dark); }
+.recap-formule-tagline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.recap-formule-prix { text-align: right; }
+.recap-gratuit        { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--green); }
+.recap-prix-montant   { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--dark); }
+.recap-prix-unite     { font-size: 13px; color: var(--muted); }
+
+/* Infos */
+.recap-info, .recap-paiement {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text); padding: 12px 16px;
+  border-radius: var(--radius); margin-bottom: 10px;
+}
+.recap-info     { background: #eef0fd; border: 1px solid #c4caf5; }
+.recap-paiement { background: var(--gold-light); border: 1px solid #f0d89a; }
+
+/* Spinner inline */
+.spinner-sm {
+  display: inline-block;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  animation: spin .7s linear infinite;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .formules-grid { grid-template-columns: repeat(2, 1fr); }
+  .recap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 580px) {
+  .formules-grid { grid-template-columns: 1fr; }
+  .recap-grid { grid-template-columns: 1fr; }
+  .wizard-progress-label { display: none; }
+  .recap-formule { flex-direction: column; gap: 12px; }
+}
